@@ -17,3 +17,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# database lokal tiap laptop (tiap anggota migrate sendiri)
+/smart_hama
+/database/*.sqlite
