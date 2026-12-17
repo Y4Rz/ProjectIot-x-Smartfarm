@@ -18,6 +18,13 @@ lalu [`responsi/jobdesk-1.md`](responsi/jobdesk-1.md) (Lulu),
 [`responsi/jobdesk-2.md`](responsi/jobdesk-2.md) (Faizal),
 [`responsi/jobdesk-3.md`](responsi/jobdesk-3.md) (Bahtiar).
 
+## 🌿 Alur git (3 laptop berbeda)
+
+Tiap anggota clone repo, setup `.env` + database sendiri, kerja di branch
+`jobdesk-1/2/3`, commit dari akun GitHub masing-masing, push, lalu merge via
+Pull Request (1 approve teman) dengan urutan **jobdesk-2 → jobdesk-1 → jobdesk-3**.
+Detail lengkap di [`responsi/inisialisasi.md`](responsi/inisialisasi.md) bagian 2, 4, 5.
+
 ## 🏗️ Arsitektur
 
 ```text
