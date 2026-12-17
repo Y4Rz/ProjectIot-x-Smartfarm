@@ -21,8 +21,11 @@ class MqttSubscribeHama extends Command
         $this->info('Menghubungkan ke broker.hivemq.com:1883 ...');
         $this->info('Subscribe: pertanian/hama/status (Ctrl+C untuk berhenti)');
 
-        try {
-            $bridge->subscribeStatus(function (array $data) {
+        // Auto-reconnect: broker publik kadang menutup socket (EOF).
+        // Loop di sini agar worker tidak mati, cukup tunggu 5 dtk lalu sambung lagi.
+        while (true) {
+            try {
+                $bridge->subscribeStatus(function (array $data) {
                 if (!MqttBridgeService::validateStatusPayload($data)) {
                     $this->warn('Payload tidak valid, dilewati: ' . json_encode($data));
                     return;
@@ -50,10 +53,9 @@ class MqttSubscribeHama extends Command
                 ));
             });
         } catch (\Throwable $e) {
-            $this->error('MQTT error: ' . $e->getMessage());
-            return self::FAILURE;
+            $this->error('MQTT error: ' . $e->getMessage() . ' — reconnect 5 dtk...');
+            sleep(5);
         }
-
-        return self::SUCCESS;
+        }
     }
 }
