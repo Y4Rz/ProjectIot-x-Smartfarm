@@ -1,17 +1,47 @@
-{{-- Milik Bahtiar: kartu status AMAN/WASPADA/BAHAYA + sensor + aktuator --}}
-@php $s = $latest->status ?? 'AMAN'; @endphp
-<div id="status-card" class="status-{{ $s }} rounded shadow p-5 text-white font-bold text-2xl text-center
-  {{ $s === 'BAHAYA' ? 'bg-red-600' : ($s === 'WASPADA' ? 'bg-yellow-500 text-slate-900' : 'bg-green-600') }}">
-  <span id="status-text">{{ $s }}</span>
-  <div class="text-sm font-normal" id="status-desc">
-    {{ $s === 'BAHAYA' ? 'Hama ≤ 50 cm — buzzer & lonceng aktif' : ($s === 'WASPADA' ? 'Gerakan terdeteksi > 50 cm — LED berkedip' : 'Tidak ada gerakan — semua aktuator mati') }}
+{{-- Milik Bahtiar: kartu status AMAN/WASPADA/BAHAYA + parameter sensor/aktuator --}}
+@php
+  $s = $latest->status ?? 'AMAN';
+  $desc = [
+    'AMAN'    => 'Tidak ada gerakan — semua aktuator mati',
+    'WASPADA' => 'Gerakan terdeteksi > 50 cm — LED berkedip',
+    'BAHAYA'  => 'Hama ≤ 50 cm — buzzer & lonceng aktif',
+  ][$s] ?? 'Menunggu data perangkat';
+@endphp
+<div id="status-card" class="panel hero p-5 flex items-center justify-between gap-4" data-status="{{ $s }}">
+  <div>
+    <div class="label mb-2">Status Ladang</div>
+    <div class="flex items-center gap-3">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="status-text">{{ $s }}</span>
+    </div>
+    <div id="status-desc" class="text-sm text-muted mt-2 font-normal">{{ $desc }}</div>
+  </div>
+  <div class="text-right shrink-0">
+    <div class="label mb-2">Terakhir Update</div>
+    <div id="status-time" class="font-mono text-sm">{{ $latest?->created_at?->format('H:i:s') ?? '—' }}</div>
+    <div class="text-[10px] text-muted mt-1">polling 2 dtk</div>
   </div>
 </div>
 
 <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-  <div class="bg-white rounded shadow p-3 text-center"><div class="text-xs">Gerakan PIR</div><div id="val-gerak" class="font-bold">{{ ($latest->gerakan ?? false) ? 'TERDETEKSI' : 'TENANG' }}</div></div>
-  <div class="bg-white rounded shadow p-3 text-center"><div class="text-xs">Jarak (cm)</div><div id="val-jarak" class="font-bold font-mono">{{ $latest->jarak_cm ?? 'null' }}</div></div>
-  <div class="bg-white rounded shadow p-3 text-center"><div class="text-xs">LED GPIO26</div><div id="val-led" class="font-bold">{{ $s === 'BAHAYA' ? 'ON' : ($s === 'WASPADA' ? 'BLINK' : 'OFF') }}</div></div>
-  <div class="bg-white rounded shadow p-3 text-center"><div class="text-xs">Buzzer GPIO14</div><div id="val-alarm" class="font-bold">{{ $latest->alarm ?? 'OFF' }}</div></div>
-  <div class="bg-white rounded shadow p-3 text-center"><div class="text-xs">Lonceng SG90</div><div id="val-lonceng" class="font-bold">{{ $latest->lonceng ?? 'OFF' }}</div></div>
+  <div class="panel p-3">
+    <div class="label mb-1.5">Gerakan PIR</div>
+    <div id="val-gerak" class="font-mono font-semibold text-sm" data-state="{{ ($latest->gerakan ?? false) ? '1' : '0' }}">{{ ($latest->gerakan ?? false) ? 'TERDETEKSI' : 'TENANG' }}</div>
+  </div>
+  <div class="panel p-3">
+    <div class="label mb-1.5">Jarak</div>
+    <div id="val-jarak" class="font-mono font-semibold text-sm" data-near="{{ ($latest->jarak_cm !== null && $latest->jarak_cm <= 50) ? '1' : '0' }}">{{ $latest->jarak_cm ?? 'null' }}{{ isset($latest->jarak_cm) ? ' cm' : '' }}</div>
+  </div>
+  <div class="panel p-3">
+    <div class="label mb-1.5">LED</div>
+    <div id="val-led" class="font-mono font-semibold text-sm">{{ $s === 'BAHAYA' ? 'ON' : ($s === 'WASPADA' ? 'BLINK' : 'OFF') }}</div>
+  </div>
+  <div class="panel p-3">
+    <div class="label mb-1.5">Buzzer</div>
+    <div id="val-alarm" class="font-mono font-semibold text-sm" data-state="{{ $latest->alarm ?? 'OFF' }}">{{ $latest->alarm ?? 'OFF' }}</div>
+  </div>
+  <div class="panel p-3">
+    <div class="label mb-1.5">Lonceng</div>
+    <div id="val-lonceng" class="font-mono font-semibold text-sm" data-state="{{ $latest->lonceng ?? 'OFF' }}">{{ $latest->lonceng ?? 'OFF' }}</div>
+  </div>
 </div>
