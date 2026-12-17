@@ -1,4 +1,4 @@
-// Milik Bahtiar: grafik Chart.js riwayat jarak + garis ambang 50 cm (tema gelap)
+// Milik Lulu: grafik Chart.js riwayat jarak + garis ambang 50 cm (tema gelap)
 (async function () {
   const ctx = document.getElementById('chart-jarak');
   if (!ctx || typeof Chart === 'undefined') return;

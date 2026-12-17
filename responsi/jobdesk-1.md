@@ -1,4 +1,4 @@
-# jobdesk-1 — Lulu Waskito Adi (H1H024001): Bridge MQTT & Kontrol Aktuator
+# jobdesk-1 — Bahtiar Rizqi Efendy (H1H024006): Bridge MQTT & Kontrol Aktuator
 
 **CRUD/fitur milikmu: telemetry MQTT (ESP32 -> DB) + perintah kontrol (dashboard -> ESP32)**
 
@@ -10,7 +10,7 @@ Baca `inisialisasi.md` dulu, terutama kontrak bagian 3.
 `config/mqtt.php`, `app/Services/MqttBridgeService.php`,
 `app/Console/Commands/MqttSubscribeHama.php`,
 `app/Http/Controllers/ControlController.php`, `routes/console.php`
-(+ isi 2 route POST di `routes/web.php`, digabung Bahtiar di setup awal).
+(+ isi 2 route POST di `routes/web.php`, digabung Lulu di setup awal).
 
 ## Langkah 1 — Config + Service bridge
 
@@ -72,7 +72,7 @@ php artisan mqtt:subscribe-hama     # terminal 2; nyalakan ESP32 -> baris masuk 
 # PENTING: matikan dulu worker lama sebelum jalan baru — worker dobel = data 2x
 
 # dari laptop lain yang satu jaringan:
-# http://<ip-laptop-lulu>:8000 tidak perlu; cukup cek lewat MQTT Explorer:
+# http://<ip-laptop-bahtiar>:8000 tidak perlu; cukup cek lewat MQTT Explorer:
 #   subscribe pertanian/hama/status -> payload masuk tiap 1 dtk
 #   klik tombol kontrol di dashboard (laptop siapa pun) -> payload kontrol muncul
 ```

@@ -1,4 +1,4 @@
-// Milik Bahtiar (H1H024006): polling realtime /api/sensor/latest tiap 2 detik
+// Milik Lulu: polling realtime /api/sensor/latest tiap 2 detik
 // Update kartu status AMAN/WASPADA/BAHAYA + parameter tanpa reload.
 (async function () {
   const el = (id) => document.getElementById(id);

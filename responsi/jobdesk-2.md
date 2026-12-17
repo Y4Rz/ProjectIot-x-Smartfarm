@@ -78,7 +78,7 @@ Invoke-WebRequest "http://127.0.0.1:8000/api/control/logs?limit=5"
 ```
 
 Tes tahan konflik laptop lain: setelah jobdesk-1 merge dan worker berjalan,
-`total` di history bertambah tiap detik — ini bukti write Lulu dan read API-mu
+`total` di history bertambah tiap detik — ini bukti write Bahtiar (worker) dan read API-mu
 jalan di DB yang sama tanpa tabrakan.
 
 ## Checklist serah terima

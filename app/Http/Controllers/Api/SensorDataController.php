@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 /**
  * Milik Anggota 2: Muhammad Faizal Khabibi (H1H024003)
- * REST JSON untuk polling dashboard (Vanilla JS milik Bahtiar).
+ * REST JSON untuk polling dashboard (Vanilla JS milik Lulu).
  * - GET /api/sensor/latest  -> 1 data terbaru (kartu status)
  * - GET /api/sensor/history?limit=50 -> riwayat untuk Chart.js
  * - GET /api/control/logs?limit=20   -> riwayat perintah user

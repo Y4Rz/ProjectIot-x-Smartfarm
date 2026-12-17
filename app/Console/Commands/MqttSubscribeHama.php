@@ -7,7 +7,7 @@ use App\Services\MqttBridgeService;
 use Illuminate\Console\Command;
 
 /**
- * Milik Anggota 1: Lulu Waskito Adi (H1H024001)
+ * Milik Anggota 1: Bahtiar Rizqi Efendy (H1H024006)
  * Worker bridge: php artisan mqtt:subscribe-hama
  * Subscribe pertanian/hama/status -> simpan ke sensor_logs (PostgreSQL).
  */

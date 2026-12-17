@@ -1,4 +1,4 @@
-{{-- Milik Bahtiar: tabel riwayat deteksi + kontrol --}}
+{{-- Milik Lulu: tabel riwayat deteksi + kontrol --}}
 <div class="grid md:grid-cols-2 gap-5">
   <div class="panel p-4 min-w-0">
     <div class="flex items-baseline justify-between mb-3">

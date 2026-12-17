@@ -132,9 +132,9 @@ Jangan coding di `main`. Masing-masing buat branch sendiri dari `main` terbaru:
 
 ```bash
 git checkout main && git pull
-git checkout -b jobdesk-1   # Jobdesk 1: bridge MQTT + kontrol (Lulu)
+git checkout -b jobdesk-1   # Jobdesk 1: bridge MQTT + kontrol (Bahtiar)
 git checkout -b jobdesk-2   # Jobdesk 2: database + REST API (Faizal)
-git checkout -b jobdesk-3   # Jobdesk 3: frontend + dokumentasi (Bahtiar)
+git checkout -b jobdesk-3   # Jobdesk 3: frontend + dokumentasi (Lulu)
 ```
 
 > Saat ini ketiga branch `jobdesk-1/2/3` sudah ada di remote berisi kode awal;
@@ -183,9 +183,9 @@ Jangan menumpuk 10 file tanpa commit. Merge ke `main` via PR, 1 approve teman.
 
 | File | Anggota | Fokus |
 |---|---|---|
-| `jobdesk-1.md` | Lulu Waskito Adi (H1H024001) | Bridge MQTT (subscribe status, publish kontrol), worker, endpoint kontrol |
+| `jobdesk-1.md` | Bahtiar Rizqi Efendy (H1H024006) | Bridge MQTT (subscribe status, publish kontrol), worker, endpoint kontrol |
 | `jobdesk-2.md` | Muhammad Faizal Khabibi (H1H024003) | Migration, model, REST API (latest/history/control-logs) |
-| `jobdesk-3.md` | Bahtiar Rizqi Efendy (H1H024006) | Dashboard Blade, polling/chart/kontrol JS, tabel, README + responsi |
+| `jobdesk-3.md` | Lulu Waskito Adi (H1H024001) | Dashboard Blade, polling/chart/kontrol JS, tabel, README + responsi |
 
 Urutan kerja: **jobdesk-2 dulu** (fondasi DB+API), jobdesk-1 menyusul, jobdesk-3
 terakhir menggabungkan tampilan. Pengecualian: jika mulai dari nol di laptop baru,

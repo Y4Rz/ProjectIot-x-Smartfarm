@@ -9,14 +9,14 @@ dikirim balik ke alat lewat topik MQTT yang sama.
 
 | Anggota | NIM | Bidang | Branch |
 |---|---|---|---|
-| Lulu Waskito Adi | H1H024001 | Backend MQTT bridge & kontrol aktuator | `feat/mqtt-lulu` |
-| Muhammad Faizal Khabibi | H1H024003 | Database & REST API | `feat/db-api-faizal` |
-| Bahtiar Rizqi Efendy | H1H024006 | Frontend dashboard & dokumentasi | `feat/frontend-bahtiar` |
+| Bahtiar Rizqi Efendy | H1H024006 | Backend MQTT bridge & kontrol aktuator | `jobdesk-1` |
+| Muhammad Faizal Khabibi | H1H024003 | Database & REST API | `jobdesk-2` |
+| Lulu Waskito Adi | H1H024001 | Frontend dashboard & dokumentasi | `jobdesk-3` |
 
 Pembagian teknis per langkah: [`responsi/inisialisasi.md`](responsi/inisialisasi.md)
-lalu [`responsi/jobdesk-1.md`](responsi/jobdesk-1.md) (Lulu),
+lalu [`responsi/jobdesk-1.md`](responsi/jobdesk-1.md) (Bahtiar),
 [`responsi/jobdesk-2.md`](responsi/jobdesk-2.md) (Faizal),
-[`responsi/jobdesk-3.md`](responsi/jobdesk-3.md) (Bahtiar).
+[`responsi/jobdesk-3.md`](responsi/jobdesk-3.md) (Lulu).
 
 ## 🌿 Alur git (3 laptop berbeda)
 
@@ -62,9 +62,9 @@ Firmware otomatis pindah ke MANUAL saat menerima perintah aktuator.
 
 | Method | Endpoint | Pemilik | Fungsi |
 |---|---|---|---|
-| GET | `/` | Bahtiar | Dashboard Blade |
-| POST | `/control/mode` | Lulu | `{mode: AUTO\|MANUAL}` |
-| POST | `/control/actuator` | Lulu | `{device: buzzer\|led\|lonceng, state: ON\|OFF}` |
+| GET | `/` | Lulu | Dashboard Blade |
+| POST | `/control/mode` | Bahtiar | `{mode: AUTO\|MANUAL}` |
+| POST | `/control/actuator` | Bahtiar | `{device: buzzer\|led\|lonceng, state: ON\|OFF}` |
 | GET | `/api/sensor/latest` | Faizal | Data terbaru |
 | GET | `/api/sensor/history?limit=50` | Faizal | Riwayat + `threshold{near_cm:50, far_cm:55}` |
 | GET | `/api/control/logs?limit=20` | Faizal | Audit perintah |

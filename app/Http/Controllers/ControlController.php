@@ -7,7 +7,7 @@ use App\Services\MqttBridgeService;
 use Illuminate\Http\Request;
 
 /**
- * Milik Anggota 1: Lulu Waskito Adi (H1H024001)
+ * Milik Anggota 1: Bahtiar Rizqi Efendy (H1H024006)
  * Menerima HTTP POST dari dashboard -> simpan control_logs -> publish ke
  * pertanian/hama/kontrol. Firmware otomatis pindah MANUAL jika perintah aktuator.
  */

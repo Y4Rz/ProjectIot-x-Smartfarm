@@ -1,4 +1,4 @@
-// Milik Bahtiar: kirim POST kontrol (mode + aktuator) dengan CSRF Laravel
+// Milik Lulu: kirim POST kontrol (mode + aktuator) dengan CSRF Laravel
 (function () {
   const token = document.querySelector('meta[name="csrf-token"]')?.content || '';
   const msg = document.getElementById('control-msg');

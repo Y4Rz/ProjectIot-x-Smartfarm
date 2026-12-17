@@ -6,7 +6,7 @@ use PhpMqtt\Client\MqttClient;
 use PhpMqtt\Client\ConnectionSettings;
 
 /**
- * Milik Anggota 1: Lulu Waskito Adi (H1H024001)
+ * Milik Anggota 1: Bahtiar Rizqi Efendy (H1H024006)
  * Bridge MQTT <-> HTTP untuk Smart Hama.
  * - Subscribe: pertanian/hama/status (ESP32 -> Laravel, 1 detik)
  * - Publish  : pertanian/hama/kontrol (Laravel -> ESP32)

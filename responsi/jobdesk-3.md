@@ -1,4 +1,4 @@
-# jobdesk-3 — Bahtiar Rizqi Efendy (H1H024006): Frontend Dashboard & Dokumentasi
+# jobdesk-3 — Lulu Waskito Adi (H1H024001): Frontend Dashboard & Dokumentasi
 
 **Fitur milikmu: dashboard realtime (status, grafik, kontrol, riwayat) + README + responsi**
 
@@ -39,7 +39,7 @@ aktuator `.btn-act` (buzzer/led/lonceng × ON/OFF). **Class `.btn-act` wajib ada
 keenam tombol** — tanpa itu listener `dashboard-control.js` tidak mengirim apa pun
 (bug yang pernah terjadi).
 
-`routes/web.php`: `GET /` + 2 POST titipan Lulu (`/control/mode`, `/control/actuator`).
+`routes/web.php`: `GET /` + 2 POST titipan Bahtiar (`/control/mode`, `/control/actuator`).
 
 **Commit:** `feat: partial status + panel kontrol` → push boleh.
 

@@ -6,7 +6,7 @@ use App\Models\ControlLog;
 use App\Models\SensorLog;
 
 /**
- * Milik Anggota 3: Bahtiar Rizqi Efendy (H1H024006)
+ * Milik Anggota 3: Lulu Waskito Adi (H1H024001)
  * Menyajikan halaman dashboard + data awal agar first-paint tidak kosong
  * sebelum polling JS berjalan.
  */

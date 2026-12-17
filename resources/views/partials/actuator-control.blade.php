@@ -1,4 +1,4 @@
-{{-- Milik Bahtiar: toggle AUTO/MANUAL + saklar buzzer/LED/lonceng --}}
+{{-- Milik Lulu: toggle AUTO/MANUAL + saklar buzzer/LED/lonceng --}}
 <div class="panel p-4 flex flex-col md:col-span-2 min-w-0">
   <div class="flex items-baseline justify-between">
     <h2 class="label">Panel Kontrol</h2>
