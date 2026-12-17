@@ -23,6 +23,7 @@ return new class extends Migration
             $table->timestampsTz();                           // created_at untuk grafik & riwayat
             $table->index(['created_at']);
             $table->index(['status']);
+            $table->index(['created_at', 'status']);
         });
     }
 
