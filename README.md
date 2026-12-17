@@ -1,115 +1,86 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Smart Hama — Monitoring & Pengusir Hama Berbasis IoT
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem deteksi dan pengusiran hama dengan ESP32 (sensor PIR + ultrasonik HC-SR04),
+broker MQTT HiveMQ, dan dashboard web Laravel. Telemetry masuk 1x/detik lewat MQTT,
+disimpan ke database, ditampilkan realtime di dashboard, dan perintah kontrol
+dikirim balik ke alat lewat topik MQTT yang sama.
 
-## About Laravel
+## 👥 Tim (Universitas Jenderal Soedirman)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Anggota | NIM | Bidang | Branch |
+|---|---|---|---|
+| Lulu Waskito Adi | H1H024001 | Backend MQTT bridge & kontrol aktuator | `feat/mqtt-lulu` |
+| Muhammad Faizal Khabibi | H1H024003 | Database & REST API | `feat/db-api-faizal` |
+| Bahtiar Rizqi Efendy | H1H024006 | Frontend dashboard & dokumentasi | `feat/frontend-bahtiar` |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Pembagian teknis per langkah: [`responsi/inisialisasi.md`](responsi/inisialisasi.md)
+lalu [`responsi/jobdesk-1.md`](responsi/jobdesk-1.md) (Lulu),
+[`responsi/jobdesk-2.md`](responsi/jobdesk-2.md) (Faizal),
+[`responsi/jobdesk-3.md`](responsi/jobdesk-3.md) (Bahtiar).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🏗️ Arsitektur
 
-## Learning Laravel
+```text
+ESP32 + sensor/aktuator ──publish 1 dtk──> HiveMQ broker ──> Worker Laravel (mqtt:subscribe-hama)
+        ▲                                          │                  │
+        │                                      MQTT Explorer      sensor_logs
+        └──subscribe kontrol──────────────────────┘<──publish kontrol── Laravel HTTP (blade + REST API)
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🔌 Komponen & Pin (ESP32 DevKit 30)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Komponen | GPIO | Keterangan |
+|---|---|---|
+| PIR HC-SR501 | 27 | Warmup 30 dtk, penahan gerak 3 dtk |
+| HC-SR04 TRIG | 18 | Median 3x, valid 2–400 cm |
+| HC-SR04 ECHO | 19 (+R 1kΩ) | `pulseIn` maks 30 ms |
+| LED Merah | 26 (+R 220Ω) | ON / blink 500 ms / OFF |
+| Buzzer pasif | 14 | Low-level trigger, 2500 Hz, idle HIGH |
+| Servo SG90 | 33 | Diam 90°, ayun 60°–120° saat BAHAYA |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Logika status: tanpa gerakan = **AMAN**; gerakan + jarak > 50 cm = **WASPADA**
+(LED berkedip); gerakan + jarak ≤ 50 cm = **BAHAYA** (LED + buzzer + servo).
+Keluar BAHAYA jika jarak > 55 cm (histeresis 5 cm).
 
-## Laravel Sponsors
+## 📡 Komunikasi MQTT — broker `broker.hivemq.com:1883`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Arah | Topik | Contoh payload |
+|---|---|---|
+| ESP32 → Laravel (1 dtk) | `pertanian/hama/status` | `{"gerakan":true,"jarak_cm":32.5,"status":"BAHAYA","alarm":"ACTIVE","lonceng":"ON","mode":"AUTO"}` |
+| Laravel → ESP32 | `pertanian/hama/kontrol` | `{"mode":"MANUAL"}` atau `{"buzzer":"ON"}` |
 
-### Premium Partners
+Firmware otomatis pindah ke MANUAL saat menerima perintah aktuator.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 🔗 Endpoint
 
-## Contributing
+| Method | Endpoint | Pemilik | Fungsi |
+|---|---|---|---|
+| GET | `/` | Bahtiar | Dashboard Blade |
+| POST | `/control/mode` | Lulu | `{mode: AUTO\|MANUAL}` |
+| POST | `/control/actuator` | Lulu | `{device: buzzer\|led\|lonceng, state: ON\|OFF}` |
+| GET | `/api/sensor/latest` | Faizal | Data terbaru |
+| GET | `/api/sensor/history?limit=50` | Faizal | Riwayat + `threshold{near_cm:50, far_cm:55}` |
+| GET | `/api/control/logs?limit=20` | Faizal | Audit perintah |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Menjalankan
 
-## Code of Conduct
+```bash
+composer install
+cp .env.example .env      # isi DB + MQTT_HOST/PORT, jangan commit .env
+php artisan key:generate
+php artisan migrate
+php artisan serve                  # terminal 1 -> http://127.0.0.1:8000
+php artisan mqtt:subscribe-hama    # terminal 2, worker telemetry
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+> Database: target produksi PostgreSQL (`DB_CONNECTION=pgsql`), pengembangan lokal
+> memakai SQLite (file `smart_hama`). Jalankan **satu** server dan **satu** worker
+> saja — proses dobel membuat setiap telemetry tercatat 2x.
 
-## Security Vulnerabilities
+## 📌 Status
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# Sistem Pengusir Hama Otomatis Berbasis IoT 
-
-Sistem Pengusir Hama Otomatis ini mendeteksi kehadiran hama dengan menggabungkan sensor PIR (deteksi gerakan) dan sensor ultrasonik HC-SR04 (pengukuran jarak) menggunakan mikrokontroler ESP32.
-
-## 👥 Tim Pengembang (Universitas Jenderal Soedirman)
-* Lulu Waskito Adi | H1H024001
-* Muhammad Faizal Khabibi | H1H024003
-* Bahtiar Rizqi Efendy | H1H024006
-
-## 🛠️ Komponen Perangkat Keras
-| Komponen | Fungsi | Koneksi Pin |
-| :--- | :--- | :--- |
-| **ESP32** | Pengendali utama, membaca sensor, koneksi Wi-Fi & MQTT | - |
-| **Sensor PIR** | Mendeteksi gerakan di area lahan | GPIO 27 |
-| **HC-SR04** | Mengukur jarak objek yang bergerak | TRIG: GPIO 25, ECHO: GPIO 26 |
-| **Buzzer** | Alarm suara saat hama terdeteksi | GPIO 14 |
-| **LED Merah** | Indikator visual saat hama terdeteksi | GPIO 13 |
-| **ESP32-CAM** | Mengambil gambar untuk mengenali jenis hama | *Dalam perancangan* |
-
-## 💻 Perangkat Lunak & Layanan
-* **Wokwi:** Simulator untuk merancang dan menguji rangkaian ESP32 beserta program.
-* **Pemrograman C++ (Arduino):** Menggunakan pustaka WiFi dan PubSubClient.
-* **Broker MQTT HiveMQ:** Berperan sebagai perantara pesan antara ESP32 dan aplikasi pemantau pada `broker.hivemq.com` port `1883`.
-* **MQTT Explorer:** Digunakan untuk memantau status dan mengirim perintah kontrol saat pengujian.
-
-## ⚙️ Mekanisme Kerja & Mode
-Hama dianggap terdeteksi apabila terdapat gerakan dan objek berada pada jarak 50 cm atau kurang dari sensor.
-* **Mode AUTO:** LED dan buzzer menyala (frekuensi 4000 Hz) secara otomatis selama hama terdeteksi, dan mati saat hama tidak terdeteksi.
-* **Mode MANUAL:** LED dan buzzer mengikuti perintah yang diterima melalui MQTT.
-
-## 📡 Komunikasi MQTT
-### 1. Publish Status (ESP32 -> Broker)
-Dikirim setiap 1 detik untuk memantau status perangkat di lahan.
-* **Topik:** `pertanian/hama/status`
-* **Contoh Payload (JSON):**
-  ```json
-  {"gerakan": true, "jarak_cm": 32.5, "status": "HAMA DETECTED", "alarm": "ACTIVE"}
-  ```
-
-### 2. Subscribe Kontrol (Broker -> ESP32)
-Digunakan untuk beralih mode dan mengontrol perangkat aktuator dari jarak jauh.
-* **Topik:** `pertanian/hama/kontrol`
-* **Contoh Payload (JSON):**
-  ```json
-  {"mode": "MANUAL", "buzzer": "ON", "led": "OFF"}
-  ```
->>>>>>> 1d76ccf87ce14a36b141624727acd42fa48471b0
+- ✅ Migration + model + 3 REST API
+- ✅ Bridge MQTT (subscribe status, publish kontrol) + worker auto-reconnect
+- ✅ Dashboard polling 2 dtk + grafik Chart.js + panel kontrol (CSRF)
+- ⏳ Pindah ke PostgreSQL saat tersedia (skema sudah kompatibel)
+- ⏳ Kalibrasi ultrasonik lapangan (`jarak_cm=null` = tidak ada echo: cek wiring TRIG 18 / ECHO 19)

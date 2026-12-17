@@ -1,25 +1,46 @@
 {{-- Milik Bahtiar: tabel riwayat deteksi + kontrol --}}
-<div class="bg-white rounded shadow p-4">
-  <h2 class="font-bold mb-2">📋 Riwayat Deteksi (sensor_logs)</h2>
-  <div class="overflow-x-auto">
-  <table class="w-full text-sm" id="tabel-history">
-    <thead><tr class="bg-slate-100"><th>Waktu</th><th>Gerakan</th><th>Jarak</th><th>Status</th><th>Alarm</th><th>Lonceng</th><th>Mode</th></tr></thead>
-    <tbody>
-      @foreach($history as $h)
-      <tr class="border-t"><td>{{ $h->created_at }}</td><td>{{ $h->gerakan ? 'ya' : 'tidak' }}</td><td class="font-mono">{{ $h->jarak_cm ?? 'null' }}</td><td>{{ $h->status }}</td><td>{{ $h->alarm }}</td><td>{{ $h->lonceng }}</td><td>{{ $h->mode }}</td></tr>
-      @endforeach
-    </tbody>
-  </table>
+<div class="grid md:grid-cols-2 gap-5">
+  <div class="panel p-4 min-w-0">
+    <div class="flex items-baseline justify-between mb-3">
+      <h2 class="label">Riwayat Deteksi</h2>
+      <span class="text-[10px] text-muted font-mono">sensor_logs</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="tbl" id="tabel-history">
+        <thead><tr><th>Waktu</th><th>Gerakan</th><th>Jarak</th><th>Status</th><th>Alarm</th><th>Lonceng</th><th>Mode</th></tr></thead>
+        <tbody>
+          @foreach($history as $h)
+          <tr>
+            <td class="font-mono text-xs text-muted">{{ $h->created_at->format('H:i:s') }}</td>
+            <td>{{ $h->gerakan ? 'ya' : 'tidak' }}</td>
+            <td class="font-mono">{{ $h->jarak_cm ?? 'null' }}</td>
+            <td><span class="badge badge-{{ $h->status }}">{{ $h->status }}</span></td>
+            <td><span class="badge badge-{{ $h->alarm }}">{{ $h->alarm }}</span></td>
+            <td><span class="badge badge-{{ $h->lonceng }}">{{ $h->lonceng }}</span></td>
+            <td><span class="badge badge-{{ $h->mode }}">{{ $h->mode }}</span></td>
+          </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
-<div class="bg-white rounded shadow p-4">
-  <h2 class="font-bold mb-2">🕹️ Riwayat Kontrol (control_logs)</h2>
-  <table class="w-full text-sm">
-    <thead><tr class="bg-slate-100"><th>Waktu</th><th>Action</th><th>Value</th><th>Status</th></tr></thead>
-    <tbody>
-      @foreach($controls as $c)
-      <tr class="border-t"><td>{{ $c->created_at }}</td><td>{{ $c->action }}</td><td>{{ $c->value }}</td><td>{{ $c->status }}</td></tr>
-      @endforeach
-    </tbody>
-  </table>
+  <div class="panel p-4 min-w-0">
+    <div class="flex items-baseline justify-between mb-3">
+      <h2 class="label">Riwayat Kontrol</h2>
+      <span class="text-[10px] text-muted font-mono">control_logs</span>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Waktu</th><th>Action</th><th>Value</th><th>Status</th></tr></thead>
+      <tbody>
+        @foreach($controls as $c)
+        <tr>
+          <td class="font-mono text-xs text-muted">{{ $c->created_at->format('H:i:s') }}</td>
+          <td class="font-mono">{{ $c->action }}</td>
+          <td class="font-mono">{{ $c->value }}</td>
+          <td><span class="badge {{ $c->status === 'ok' ? 'badge-AMAN' : 'badge-OFF' }}">{{ $c->status }}</span></td>
+        </tr>
+        @endforeach
+      </tbody>
+    </table>
+  </div>
 </div>

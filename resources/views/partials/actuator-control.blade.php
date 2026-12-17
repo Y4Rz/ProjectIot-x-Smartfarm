@@ -1,18 +1,41 @@
 {{-- Milik Bahtiar: toggle AUTO/MANUAL + saklar buzzer/LED/lonceng --}}
-<div class="bg-white rounded shadow p-4">
-  <h2 class="font-bold mb-2">🎛️ Panel Kontrol (publish ke pertanian/hama/kontrol)</h2>
-  <div class="flex gap-2 mb-3">
-    <button data-mode="AUTO" class="btn-mode bg-slate-200 px-4 py-2 rounded font-bold">AUTO</button>
-    <button data-mode="MANUAL" class="btn-mode bg-slate-200 px-4 py-2 rounded font-bold">MANUAL</button>
+<div class="panel p-4 flex flex-col md:col-span-2 min-w-0">
+  <div class="flex items-baseline justify-between">
+    <h2 class="label">Panel Kontrol</h2>
+    <span class="text-[10px] text-muted font-mono">pertanian/hama/kontrol</span>
   </div>
-  <p class="text-xs text-slate-500 mb-3">Perintah aktuator otomatis memindahkan ESP32 ke MANUAL (lihat firmware mqttCallback).</p>
-  <div class="grid grid-cols-3 gap-2">
-    <button data-device="buzzer" data-state="ON" class="btn-act bg-red-100 px-2 py-2 rounded">🔊 Buzzer ON</button>
-    <button data-device="buzzer" data-state="OFF" class="btn-act bg-slate-100 px-2 py-2 rounded">🔇 Buzzer OFF</button>
-    <button data-device="led" data-state="ON" class="btn-act bg-yellow-100 px-2 py-2 rounded">💡 LED ON</button>
-    <button data-device="led" data-state="OFF" class="btn-act bg-slate-100 px-2 py-2 rounded">LED OFF</button>
-    <button data-device="lonceng" data-state="ON" class="btn-act bg-green-100 px-2 py-2 rounded">🔔 Lonceng ON</button>
-    <button data-device="lonceng" data-state="OFF" class="btn-act bg-slate-100 px-2 py-2 rounded">Lonceng OFF</button>
+
+  <div class="mt-4">
+    <div class="label mb-2">Mode Kerja</div>
+    <div class="grid grid-cols-2 gap-2">
+      <button data-mode="AUTO" class="btn btn-mode">AUTO</button>
+      <button data-mode="MANUAL" class="btn btn-mode">MANUAL</button>
+    </div>
   </div>
-  <div id="control-msg" class="text-sm mt-2 text-slate-600"></div>
+
+  <div class="h-px bg-line my-4"></div>
+
+  <div class="label mb-2">Aktuator</div>
+  <div class="space-y-2">
+    <div class="flex items-center gap-2">
+      <span class="text-sm w-16 shrink-0">Buzzer</span>
+      <button data-device="buzzer" data-state="ON" class="btn btn-sm btn-act btn-on-buzzer flex-1">ON</button>
+      <button data-device="buzzer" data-state="OFF" class="btn btn-sm btn-act btn-off flex-1">OFF</button>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-sm w-16 shrink-0">LED</span>
+      <button data-device="led" data-state="ON" class="btn btn-sm btn-act btn-on-led flex-1">ON</button>
+      <button data-device="led" data-state="OFF" class="btn btn-sm btn-act btn-off flex-1">OFF</button>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-sm w-16 shrink-0">Lonceng</span>
+      <button data-device="lonceng" data-state="ON" class="btn btn-sm btn-act btn-on-lonceng flex-1">ON</button>
+      <button data-device="lonceng" data-state="OFF" class="btn btn-sm btn-act btn-off flex-1">OFF</button>
+    </div>
+  </div>
+
+  <div class="mt-auto pt-4">
+    <div id="control-msg" class="text-xs text-muted font-mono min-h-[16px]"></div>
+    <p class="text-[11px] text-muted mt-2">Perintah aktuator otomatis memindahkan ESP32 ke mode MANUAL.</p>
+  </div>
 </div>
